@@ -6,7 +6,7 @@ export default function TabActivityMonitor() {
   const [idle, setIdle] = useState(false);
   const [isTabActive, setIsTabActive] = useState(true);
   const terminalRef = useRef(null);
-  let idleTimer;
+  const idleTimer = useRef(null);
 
   const logEvent = (msg, isTabLeave = false) => {
     const timestamp = new Date().toLocaleTimeString();
@@ -26,8 +26,8 @@ export default function TabActivityMonitor() {
         setIdle(false);
         logEvent('User is active again');
       }
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => {
+      clearTimeout(idleTimer.current);
+      idleTimer.current = setTimeout(() => {
         setIdle(true);
         logEvent('User is idle (no interaction for 60s)', true);
       }, 60000);
